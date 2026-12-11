@@ -87,4 +87,9 @@ export async function team(L, id) {
   return { team: { ...t, info: '' }, roster };
 }
 
+export async function teamMatches(L, id) {
+  const list = (await allGames(L)).filter((m) => m.home.id === id || m.away.id === id).sort((a, b) => a.date - b.date);
+  return { matches: list, season: '', seasons: [] };
+}
+
 export const player = null; // Ek oyuncu detayı ucu yok; kadro bilgisi gösterilir.

@@ -22,6 +22,7 @@ export async function getJson(url) {
 
 // Kısa süreli bellek içi önbellek: aynı isteği tekrar tekrar kaynağa göndermemek için.
 const mem = new Map();
+export const clearCache = () => mem.clear();
 export async function cached(key, ttlMs, loader) {
   const hit = mem.get(key);
   if (hit && Date.now() - hit.t < ttlMs) return hit.v;

@@ -21,6 +21,18 @@ Ardından http://localhost:5173 adresini açın. Derleme adımı yoktur; dosyala
 
 Ücretsiz kaynaklarda bulunamayanlar: TFF 3. Lig, Türkiye Kupası, bölgesel ligler.
 
+## Ekranlar
+
+- **Maç sayfası** (ESPN ligleri): skor, devre/çeyrek skorları, önemli anlar, takım istatistikleri, kadrolar ya da oyuncu tablosu, son maçlar, aralarındaki maçlar, anlatım.
+- **Takım sayfası**: kadro ve maçlar (sonuçlar, sıradaki maçlar, son altı sezon).
+- **Sporcu sayfası** (ESPN ligleri): sezon özeti, oynadığı takımlar, ödüller, sezon sezon istatistikler (NBA), maç maç performans ve sezon seçimi.
+- **Görünüm**: açık, koyu ya da sistem teması ve beş vurgu rengi; seçim tarayıcıda saklanır.
+- **Bilgileri güncelle**: bellekteki verileri atar ve her şeyi kaynaktan yeniden alır.
+
+## Uygulama olarak kurma
+
+Site bir PWA’dır (`manifest.webmanifest`, `sw.js`). Edge ya da Chrome’da adres çubuğundaki “Uygulamayı yükle” ile kurulabilir. Ağ yokken uygulamanın kabuğu açılır, spor verileri gelmez.
+
 ## Bilinen sınırlar
 
 - Kaynakların hiçbiri resmî bir geliştirici ürünü değildir; haber vermeden değişebilir.
@@ -32,5 +44,6 @@ Ardından http://localhost:5173 adresini açın. Derleme adımı yoktur; dosyala
 ## Yapı
 
 - `src/leagues.js`: lig kataloğu. Yeni lig eklemek için buraya bir satır yeter.
-- `src/sources/`: her kaynak için bir bağdaştırıcı (`espn`, `euroleague`, `tsdb`). Hepsi aynı beş işlevi sunar: `matches`, `standings`, `teams`, `team`, `player`.
+- `src/sources/`: her kaynak için bir bağdaştırıcı (`espn`, `euroleague`, `tsdb`). Hepsi aynı beş işlevi sunar: `matches`, `standings`, `teams`, `team`, `player`. ESPN ayrıca `match`, `teamMatches`, `playerExtra`, `playerLog` sunar.
+- `src/tr.js`: istatistik ve mevki adlarının Türkçe karşılıkları.
 - `src/app.js`: ekranlar ve yönlendirme.
